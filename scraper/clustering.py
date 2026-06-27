@@ -9,11 +9,10 @@ from sklearn.cluster import DBSCAN
 def cluster_articles(matrix):
 
     clustering = DBSCAN(
-        eps=0.7,
+        eps=0.9,
         min_samples=2,
         metric="cosine"
     )
-
     labels = clustering.fit_predict(matrix)
 
     return labels
@@ -69,6 +68,11 @@ if __name__ == "__main__":
 
     matrix = create_vectors(corpus)
 
+    labels = cluster_articles(matrix)
+
     print("Articles :", len(articles))
     print("Corpus   :", len(corpus))
     print("Matrix   :", matrix.shape)
+
+    print("\nCluster Labels:")
+    print(labels)
