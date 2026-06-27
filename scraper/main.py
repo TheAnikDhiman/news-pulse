@@ -1,11 +1,14 @@
 from collections import Counter
 from rss import fetch_articles
+from ingest import save_new_articles
+from content_extractor import extract_missing_content
 
 
 def main():
 
     articles = fetch_articles()
-
+    save_new_articles(articles)
+    extract_missing_content()
     print(f"\nFetched {len(articles)} articles\n")
 
     counts = Counter(article.source for article in articles)

@@ -1,6 +1,5 @@
 import feedparser
 from dateutil import parser
-from extractor import extract_article
 from config import RSS_FEEDS
 from models import Article
 
@@ -24,11 +23,11 @@ def fetch_articles():
         feed = feedparser.parse(url)
 
         for entry in feed.entries:
-            content = extract_article(entry.get("link", "").strip())
+            content = ""
             article = Article(
                 title=entry.get("title", "").strip(),
                 summary=entry.get("summary", "").strip(),
-                 content=content,
+                content=content,
                 url=entry.get("link", "").strip(),
                 source=source,
                 published_at=parse_date(
